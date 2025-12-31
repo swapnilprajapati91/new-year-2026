@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Your Gift 🎁</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="center">
+  <canvas id="fireworksCanvas"></canvas>
+  <div class="gift-container" onclick="openGift()">
+  <div class="gift-3d">
+    <div class="lid"></div>
+    <div class="ribbon-vertical"></div>
+    <div class="ribbon-horizontal"></div>
+    <div class="box"></div>
+  </div>
+
+  <p class="tap-text">Tap to open your surprise 💝</p>
+</div>
+
+<p id="giftText" class="gift-message"></p>
+
+<audio id="openSound" src="open.mp3"></audio>
+<script>
+setInterval(()=>{
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+
+  const size = Math.random()*30 + 10;
+  bubble.style.width = size + "px";
+  bubble.style.height = size + "px";
+
+  bubble.style.left = Math.random()*100 + "vw";
+  bubble.style.animationDuration = (6 + Math.random()*6) + "s";
+
+  document.body.appendChild(bubble);
+
+  setTimeout(()=>bubble.remove(),12000);
+},900);
+</script>
+
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Celebrate</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="center">
+
+<h1>Because You Are Special 🎆</h1>
+
+<button onclick="nextPage('final.html')">One last thing ❤️</button>
+<script>
+setInterval(()=>{
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+
+  const size = Math.random()*30 + 10;
+  bubble.style.width = size + "px";
+  bubble.style.height = size + "px";
+
+  bubble.style.left = Math.random()*100 + "vw";
+  bubble.style.animationDuration = (6 + Math.random()*6) + "s";
+
+  document.body.appendChild(bubble);
+
+  setTimeout(()=>bubble.remove(),12000);
+},900);
+</script>
+
+<script src="js/main.js"></script>
+</body>
+</html>

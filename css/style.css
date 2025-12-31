@@ -1,0 +1,292 @@
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  background:linear-gradient(
+    135deg,
+    #ffd6e8,
+    #e0c3fc,
+    #c2e9fb
+  );
+  background-size:400% 400%;
+  animation:romanticBg 12s ease infinite;
+  overflow:hidden;
+  color:white;
+  font-family:'Segoe UI', cursive;
+  overflow-x:hidden;
+}
+
+/* CENTER LAYOUT */
+.center{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+/* 💌 HERO BOX (CARD) */
+.hero-box{
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-radius:22px;
+  padding:28px 22px;
+  width:90%;
+  max-width:380px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+  z-index:5;
+}
+
+/* Better spacing on desktop */
+@media(min-width:768px){
+  .hero-box{
+    padding:40px 35px;
+    max-width:420px;
+  }
+}
+
+/* HEADINGS */
+h1{
+  font-size:2rem;
+  margin-bottom:15px;
+}
+
+h2{
+  font-size:1.6rem;
+  margin-bottom:10px;
+}
+
+/* TEXT */
+p{
+  font-size:1.1rem;
+  line-height:1.6;
+  max-width:90%;
+}
+
+/* BIG TEXT (message page) */
+.big-text{
+  font-size:1.2rem;
+}
+
+/* BUTTONS */
+button{
+  margin-top:20px;
+  padding:14px 28px;
+  font-size:1rem;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff758c,#ff7eb3);
+  color:white;
+  cursor:pointer;
+  transition:transform 0.2s;
+  box-shadow:0 0 15px rgba(255,120,180,0.6);
+}
+.btn-center{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  margin-top:30px;
+}
+
+
+button:active{
+  transform:scale(0.95);
+}
+
+/* GIFT */
+.gift{
+  font-size:90px;
+  margin-bottom:15px;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+/* GALLERY */
+.gallery{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.gallery img{
+  width:45%;
+  max-width:180px;
+  margin:8px;
+  border-radius:15px;
+  box-shadow:0 0 12px rgba(255,105,180,0.7);
+}
+
+/* VIDEO */
+.clip{
+  width:90%;
+  max-width:320px;
+  border-radius:15px;
+  margin:20px auto;
+  display:block;
+}
+
+/* TAGLINE */
+.tagline{
+  margin-top:15px;
+  font-size:1.1rem;
+  color:#ffb6c1;
+}
+
+/* FIREWORKS PAGE */
+.fireworks{
+  background:radial-gradient(circle,#1a1a40,#000);
+}
+
+/* TABLET & DESKTOP */
+@media(min-width:768px){
+  h1{font-size:2.8rem;}
+  p{font-size:1.3rem;}
+  button{font-size:1.1rem;}
+  .gallery img{width:200px;}
+}
+.memories-footer{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  margin-top:30px;
+  text-align:center;
+}
+
+.memories-footer .tagline{
+  font-size:1.1rem;
+  color:#ffb6c1;
+  margin-bottom:20px;
+  max-width:90%;
+}
+@keyframes floatHeart{
+  0%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(-80px);opacity:0}
+}
+    
+/* 🎁 3D GIFT */
+.gift-3d{
+  position:relative;
+  width:120px;
+  height:120px;
+  perspective:600px;
+}
+
+.box{
+  width:100%;
+  height:100%;
+  background:linear-gradient(45deg,#ff4d6d,#ff758f);
+  border-radius:10px;
+}
+
+.lid{
+  position:absolute;
+  top:-25px;
+  width:100%;
+  height:30px;
+  background:#ff2e63;
+  border-radius:10px 10px 0 0;
+  transform-origin:bottom;
+  transition:transform 0.8s ease;
+}
+
+/* OPEN STATE */
+.gift-3d.open .lid{
+  transform:rotateX(120deg);
+}
+
+/* 🎊 CONFETTI */
+.confetti{
+  position:fixed;
+  top:0;
+  width:8px;
+  height:8px;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(100vh) rotate(360deg);
+    opacity:0;
+  }
+}
+#fireworksCanvas{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100vw;
+  height:100vh;
+  pointer-events:none;
+  z-index:1;
+}
+.gift-container{
+  position:relative;
+  z-index:10;
+}
+/* 📸 SLIDER */
+
+
+/* ===== MEMORIES SLIDER (LEFT ➜ RIGHT) ===== */
+
+.slider{
+  width:90%;
+  max-width:1000px;
+  overflow:hidden;
+  margin:40px auto;
+}
+
+.slides{
+  display:flex;
+  gap:20px;
+  animation:moveLeft 25s linear infinite;
+}
+
+.slides img{
+  width:260px;
+  height:160px;
+  object-fit:cover;
+  border-radius:15px;
+  box-shadow:0 0 15px rgba(255,105,180,0.7);
+  flex-shrink:0;
+}
+@keyframes moveLeft{
+  from{ transform:translateX(100%); }
+  to{ transform:translateX(-900%); }
+}
+
+
+/* 🌸 ROMANTIC LIGHT BACKGROUND */
+
+
+@keyframes romanticBg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+/* 🫧 BUBBLES */
+.bubble{
+  position:fixed;
+  bottom:-40px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.4);
+  animation:floatBubble linear forwards;
+  pointer-events:none;
+}
+
+@keyframes floatBubble{
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}

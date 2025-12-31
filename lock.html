@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Private ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="center">
+
+<h1>Enter the Secret 💖</h1>
+<p>Only Shakshi can unlock this</p>
+
+<input type="password" id="pass" placeholder="Enter password">
+<button onclick="checkPass()">Unlock 🔓</button>
+
+<p id="error"></p>
+
+<script>
+function checkPass(){
+  const password = "shakshi";   // 👈 password yahan change kar sakte ho
+  const input = document.getElementById("pass").value;
+
+  if(input === password){
+    window.location.href="index.html";
+  }else{
+    document.getElementById("error").innerText="Wrong password 💔";
+  }
+}
+</script>
+
+</body>
+</html>

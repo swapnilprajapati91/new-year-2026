@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Memories</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+
+<h2>Our Memories 💞</h2>
+
+<div class="slider">
+  <div class="slides">
+    <img src="images/img1.jpeg" alt="">
+    <img src="images/img2.jpeg" alt="">
+    <img src="images/img3.jpeg" alt="">
+    <img src="images/img4.jpeg" alt="">
+    <img src="images/img5.jpeg" alt="">
+    <img src="images/img6.jpeg" alt="">
+    <img src="images/img8.jpeg" alt="">
+    <img src="images/img10.jpeg" alt="">
+    <img src="images/img12.jpeg" alt="">
+    <img src="images/img13.jpeg" alt="">
+
+
+    <img src="images/img17.jpeg" alt="">
+    <img src="images/img18.jpeg" alt="">
+    <img src="images/img19.jpeg" alt="">
+    <img src="images/img20.jpeg" alt="">
+    <img src="images/img21.jpeg" alt="">
+    <img src="images/img22.jpeg" alt="">
+    <img src="images/img23.jpeg" alt="">
+    <img src="images/img24.jpeg" alt="">
+    <img src="images/img25.jpeg" alt="">
+    <img src="images/img26.jpeg" alt="">
+
+  </div>
+</div>
+
+
+<video controls class="clip">
+  <source src="clips/clip1.mp4">
+</video>
+
+<div class="memories-footer">
+  <p class="tagline">
+    Every photo hides a thousand feelings ✨
+  </p>
+
+  <button onclick="nextPage('celebrate.html')">
+    Next ✨
+  </button>
+</div>
+<script>
+setInterval(()=>{
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+
+  const size = Math.random()*30 + 10;
+  bubble.style.width = size + "px";
+  bubble.style.height = size + "px";
+
+  bubble.style.left = Math.random()*100 + "vw";
+  bubble.style.animationDuration = (6 + Math.random()*6) + "s";
+
+  document.body.appendChild(bubble);
+
+  setTimeout(()=>bubble.remove(),12000);
+},900);
+</script>
+
+
+<script src="js/main.js"></script>
+</body>
+</html>

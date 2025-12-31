@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body class="center">
+
+<p class="big-text">
+With you, every moment feels special.<br>
+Before this year ends…<br>
+I want to give you something from my heart 💝
+</p>
+
+<button onclick="nextPage('gift.html')">Open your gift 🎁</button>
+<script>
+setInterval(()=>{
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+
+  const size = Math.random()*30 + 10;
+  bubble.style.width = size + "px";
+  bubble.style.height = size + "px";
+
+  bubble.style.left = Math.random()*100 + "vw";
+  bubble.style.animationDuration = (6 + Math.random()*6) + "s";
+
+  document.body.appendChild(bubble);
+
+  setTimeout(()=>bubble.remove(),12000);
+},900);
+</script>
+
+<script src="js/main.js"></script>
+</body>
+</html>

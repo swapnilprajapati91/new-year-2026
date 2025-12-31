@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Shakshi ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="center hero-bg">
+ <div class="hero-box">
+  <div class="hero">
+    <h1 class="hero-title">Shakshi ❤️</h1>
+
+    <p class="hero-text">
+      You are not just a part of my life,<br>
+      you are the reason my life smiles.
+    </p>
+
+    <button class="hero-btn" onclick="nextPage('gift.html')">
+      Tap here 💖
+    </button>
+  </div>
+  </div>
+
+  <!-- ❤️ FLOATING HEARTS SCRIPT (HERE) -->
+  <script>
+    setInterval(()=>{
+      const heart = document.createElement("div");
+      heart.innerHTML = "❤️";
+      heart.style.position = "fixed";
+      heart.style.left = Math.random()*100 + "vw";
+      heart.style.bottom = "-10px";
+      heart.style.fontSize = "20px";
+      heart.style.animation = "floatUp 5s linear";
+      document.body.appendChild(heart);
+
+      setTimeout(()=>heart.remove(),5000);
+    },800);
+  </script>
+<script>
+setInterval(()=>{
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+
+  const size = Math.random()*30 + 10;
+  bubble.style.width = size + "px";
+  bubble.style.height = size + "px";
+
+  bubble.style.left = Math.random()*100 + "vw";
+  bubble.style.animationDuration = (6 + Math.random()*6) + "s";
+
+  document.body.appendChild(bubble);
+
+  setTimeout(()=>bubble.remove(),12000);
+},900);
+</script>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

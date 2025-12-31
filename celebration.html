@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>New Year Countdown 🎆</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+    color:white;
+    font-family:Arial, sans-serif;
+  }
+
+  canvas{
+    position:fixed;
+    top:0;
+    left:0;
+  }
+
+  .centerBox{
+    position:fixed;
+    top:40%;
+    width:100%;
+    text-align:center;
+    z-index:2;
+  }
+
+  h1{
+    font-size:2rem;
+    margin-bottom:10px;
+    color:#ffb6c1;
+  }
+
+  #timer{
+    font-size:1.8rem;
+    letter-spacing:2px;
+  }
+
+  @media(min-width:768px){
+    h1{font-size:3rem;}
+    #timer{font-size:2.5rem;}
+  }
+</style>
+</head>
+
+<body>
+
+<canvas id="c"></canvas>
+
+<div class="centerBox">
+  <h1>Shakshi ❤️</h1>
+  <div id="timer">Loading...</div>
+</div>
+
+<script>
+/* ---------- FIREWORKS ---------- */
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+function fireworks(){
+  ctx.fillStyle="rgba(0,0,0,0.2)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  for(let i=0;i<80;i++){
+    ctx.beginPath();
+    ctx.arc(
+      Math.random()*canvas.width,
+      Math.random()*canvas.height,
+      Math.random()*3,
+      0,
+      Math.PI*2
+    );
+    ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+    ctx.fill();
+  }
+}
+setInterval(fireworks,400);
+
+/* ---------- COUNTDOWN ---------- */
+const target = new Date("dec 31, 2025 19:46:00").getTime();
+
+const countdown = setInterval(()=>{
+  const now = new Date().getTime();
+  const diff = target - now;
+
+  if(diff <= 0){
+    clearInterval(countdown);
+    window.location.href="final.html";
+    return;
+  }
+
+  const d = Math.floor(diff/(1000*60*60*24));
+  const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const m = Math.floor((diff%(1000*60*60))/(1000*60));
+  const s = Math.floor((diff%(1000*60))/1000);
+
+  document.getElementById("timer").innerHTML =
+  `${d}d ${h}h ${m}m ${s}s`;
+},1000);
+</script>
+<script>
+setInterval(()=>{
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+
+  const size = Math.random()*30 + 10;
+  bubble.style.width = size + "px";
+  bubble.style.height = size + "px";
+
+  bubble.style.left = Math.random()*100 + "vw";
+  bubble.style.animationDuration = (6 + Math.random()*6) + "s";
+
+  document.body.appendChild(bubble);
+
+  setTimeout(()=>bubble.remove(),12000);
+},900);
+</script>
+
+</body>
+</html>
